@@ -135,14 +135,14 @@ public class MovimientoDAO {
 
     private Movimiento mapearMovimiento(ResultSet rs) throws SQLException {
 
-        Producto p = new Producto();
-
-        p.setId(rs.getInt("id_producto"));
-        p.setNombre(rs.getString("nombre"));
-        p.setCategoria(Categoria.valueOf(rs.getString("categoria")));
-        p.setPrecio(rs.getDouble("precio"));
-        p.setStock(rs.getInt("stock"));
-        p.setStockMinimo(rs.getInt("stock_minimo"));
+    	Producto p = new Producto(
+    		    rs.getInt("id_producto"),
+    		    rs.getString("nombre"),
+    		    Categoria.valueOf(rs.getString("categoria")),
+    		    rs.getDouble("precio"),
+    		    rs.getInt("stock"),
+    		    rs.getInt("stock_minimo")
+    		);
 
         String fechaString = rs.getString("fecha_hora");
         LocalDateTime fecha = LocalDateTime.parse(fechaString);

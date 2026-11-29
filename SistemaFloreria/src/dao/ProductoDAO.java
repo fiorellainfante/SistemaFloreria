@@ -42,7 +42,7 @@ public class ProductoDAO {
 
             int filasAfectadas = pstmt.executeUpdate();
 
-            if (filasAfectadas > 0) {
+            if (filasAfectadas > 0) { 
                 try (ResultSet rs = pstmt.getGeneratedKeys()) {
                     if (rs.next()) {
                         int idGenerado = rs.getInt(1);
@@ -248,15 +248,13 @@ public class ProductoDAO {
 
     private Producto mapearProducto(ResultSet rs) throws SQLException {
 
-        Producto p = new Producto();
-
-        p.setId(rs.getInt("id"));
-        p.setNombre(rs.getString("nombre"));
-        p.setCategoria(Categoria.valueOf(rs.getString("categoria")));
-        p.setPrecio(rs.getDouble("precio"));
-        p.setStock(rs.getInt("stock"));
-        p.setStockMinimo(rs.getInt("stock_minimo"));
-
-        return p;
+        return new Producto(
+            rs.getInt("id"),
+            rs.getString("nombre"),
+            Categoria.valueOf(rs.getString("categoria")),
+            rs.getDouble("precio"),
+            rs.getInt("stock"),
+            rs.getInt("stock_minimo")
+        );
     }
 }

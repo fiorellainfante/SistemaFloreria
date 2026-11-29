@@ -12,33 +12,15 @@ public class Movimiento {
     private String observacion;
     private double precioUnitario;
 
-    public Movimiento() {
-    }
-
-    public Movimiento(Producto producto, TipoMovimiento tipo, int cantidad, String observacion) {
-        setProducto(producto);
-        setTipo(tipo);
-        setCantidad(cantidad);
-        setObservacion(observacion);
-        setFecha(LocalDateTime.now());
-        setPrecioUnitario(0);
-    }
-
-    public Movimiento(int id, Producto producto, TipoMovimiento tipo, int cantidad, String observacion) {
-        setId(id);
-        setProducto(producto);
-        setTipo(tipo);
-        setCantidad(cantidad);
-        setObservacion(observacion);
-        setFecha(LocalDateTime.now());
-        setPrecioUnitario(0);
-    }
-
     public Movimiento(Producto producto, TipoMovimiento tipo, int cantidad,
             String observacion, double precioUnitario) {
-        this(producto, tipo, cantidad, observacion);
-        setPrecioUnitario(precioUnitario);
-    }
+		setProducto(producto);
+		setTipo(tipo);
+		setCantidad(cantidad);
+		setObservacion(observacion);
+		setFecha(LocalDateTime.now());
+		setPrecioUnitario(precioUnitario);
+	}
 
     public Movimiento(int id, Producto producto, TipoMovimiento tipo, int cantidad,
             LocalDateTime fecha, String observacion, double precioUnitario) {

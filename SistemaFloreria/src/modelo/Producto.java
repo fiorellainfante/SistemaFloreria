@@ -1,4 +1,3 @@
-
 package modelo;
 
 public class Producto {
@@ -10,9 +9,6 @@ public class Producto {
     private int stock;
     private int stockMinimo;
 
-    public Producto() {
-    }
-
     public Producto(String nombre, Categoria categoria, double precio, int stock, int stockMinimo) {
         setNombre(nombre);
         setCategoria(categoria);
@@ -21,9 +17,7 @@ public class Producto {
         setStockMinimo(stockMinimo);
     }
 
-    public Producto(int id, String nombre, Categoria categoria,
-            double precio, int stock, int stockMinimo) {
-
+    public Producto(int id, String nombre, Categoria categoria, double precio, int stock, int stockMinimo) {
         setId(id);
         setNombre(nombre);
         setCategoria(categoria);
