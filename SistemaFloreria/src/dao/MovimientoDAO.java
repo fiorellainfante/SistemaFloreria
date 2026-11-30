@@ -68,7 +68,7 @@ public class MovimientoDAO {
                 + " WHERE m.tipo_movimiento = ?"
                 + " ORDER BY m.fecha_hora DESC";
 
-        return listar(sql, tipo == null ? null : tipo.name());
+        return listar(sql, tipo.name());
     }
 
     public List<Movimiento> listarPorFecha(LocalDate fecha) {
@@ -77,7 +77,7 @@ public class MovimientoDAO {
                 + " WHERE DATE(m.fecha_hora) = ?"
                 + " ORDER BY m.fecha_hora DESC";
 
-        return listar(sql, fecha == null ? null : fecha.toString());
+        return listar(sql, fecha.toString());
     }
 
     public List<Movimiento> listarPorProducto(int idProducto) {
