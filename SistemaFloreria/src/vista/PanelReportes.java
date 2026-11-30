@@ -244,8 +244,7 @@ public class PanelReportes extends JPanel {
             movimiento.getTipo(),
             movimiento.getCantidad(),
             formatoMoneda.format(movimiento.getPrecioUnitario()),
-            formatoMoneda.format(movimiento.getImporteTotal()),
-            movimiento.getObservacion()
+            formatoMoneda.format(movimiento.getImporteTotal())
         });
     }
 

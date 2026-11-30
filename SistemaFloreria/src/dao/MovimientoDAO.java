@@ -38,17 +38,16 @@ public class MovimientoDAO {
         }
 
         String sql = "INSERT INTO movimientos "
-                + "(id_producto, tipo_movimiento, cantidad, fecha_hora, observacion, precio_unitario) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+                + "(id_producto, tipo_movimiento, cantidad, fecha_hora, precio_unitario) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
         try (PreparedStatement pstmt = conexion.prepareStatement(sql)) {
 
-            pstmt.setInt(1, m.getProducto().getId());
-            pstmt.setString(2, m.getTipo().name());
-            pstmt.setInt(3, m.getCantidad());
-            pstmt.setString(4, m.getFecha().toString());
-            pstmt.setString(5, m.getObservacion());
-            pstmt.setDouble(6, m.getPrecioUnitario());
+        	pstmt.setInt(1, m.getProducto().getId());
+        	pstmt.setString(2, m.getTipo().name());
+        	pstmt.setInt(3, m.getCantidad());
+        	pstmt.setString(4, m.getFecha().toString());
+        	pstmt.setDouble(5, m.getPrecioUnitario());
 
             return pstmt.executeUpdate() > 0;
         }
@@ -128,7 +127,7 @@ public class MovimientoDAO {
 
         return "SELECT m.*, "
                 + "p.nombre, p.categoria, p.precio, p.stock, "
-                + "p.stock_minimo, p.ruta_imagen "
+                + "p.stock_minimo "
                 + "FROM movimientos m "
                 + "INNER JOIN productos p ON m.id_producto = p.id";
     }
@@ -153,7 +152,6 @@ public class MovimientoDAO {
                 TipoMovimiento.valueOf(rs.getString("tipo_movimiento")),
                 rs.getInt("cantidad"),
                 fecha,
-                rs.getString("observacion"),
                 rs.getDouble("precio_unitario")
         );
 

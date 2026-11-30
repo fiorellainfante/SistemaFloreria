@@ -65,8 +65,7 @@ public class InventarioService {
         return registrarMovimientoStock(
                 producto.getId(),
                 cantidad,
-                TipoMovimiento.VENTA,
-                "Venta de producto"
+                TipoMovimiento.VENTA
         );
     }
 
@@ -79,8 +78,7 @@ public class InventarioService {
         return registrarMovimientoStock(
                 producto.getId(),
                 cantidad,
-                TipoMovimiento.REPOSICION,
-                "Reposicion de producto"
+                TipoMovimiento.REPOSICION
         );
     }
 
@@ -93,13 +91,11 @@ public class InventarioService {
         return registrarMovimientoStock(
                 producto.getId(),
                 cantidad,
-                TipoMovimiento.DETERIORO,
-                "Deterioro de producto"
+                TipoMovimiento.DETERIORO
         );
     }
 
-    private boolean registrarMovimientoStock(int idProducto, int cantidad,
-            TipoMovimiento tipo, String observacion) {
+    private boolean registrarMovimientoStock(int idProducto, int cantidad, TipoMovimiento tipo) {
 
         if (idProducto <= 0 || cantidad <= 0 || tipo == null) {
             return false;
@@ -147,7 +143,6 @@ public class InventarioService {
                         producto,
                         tipo,
                         cantidad,
-                        observacion,
                         precioUnitario
                 );
 
