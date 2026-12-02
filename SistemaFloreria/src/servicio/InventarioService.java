@@ -101,20 +101,20 @@ public class InventarioService {
             return false;
         }
 
-        try (Connection conn = ConexionDB.conectar()) {
+        try (Connection conexion = ConexionDB.conectar()) {
 
-            if (conn == null) {
+            if (conexion == null) {
                 return false;
             }
 
-            conn.setAutoCommit(false);
+            conexion.setAutoCommit(false);
 
             try {
 
-                Producto producto = productoDAO.buscarPorId(conn, idProducto);
+                Producto producto = productoDAO.buscarPorId(conexion, idProducto);
 
                 if (producto == null) {
-                    conn.rollback();
+                    conexion.rollback();
                     return false;
                 }
 
@@ -127,12 +127,12 @@ public class InventarioService {
                 }
 
                 if (!stockModificado) {
-                    conn.rollback();
+                    conexion.rollback();
                     return false;
                 }
 
-                if (!productoDAO.actualizar(conn, producto)) {
-                    conn.rollback();
+                if (!productoDAO.actualizar(conexion, producto)) {
+                    conexion.rollback();
                     return false;
                 }
 
@@ -146,16 +146,16 @@ public class InventarioService {
                         precioUnitario
                 );
 
-                if (!movimientoDAO.registrar(conn, movimiento)) {
-                    conn.rollback();
+                if (!movimientoDAO.registrar(conexion, movimiento)) {
+                    conexion.rollback();
                     return false;
                 }
 
-                conn.commit();
+                conexion.commit();
                 return true;
 
             } catch (SQLException | RuntimeException e) {
-                conn.rollback();
+                conexion.rollback();
                 System.out.println("Error al registrar movimiento: " + e.getMessage());
                 return false;
             }
